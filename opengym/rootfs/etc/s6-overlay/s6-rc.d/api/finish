@@ -1,0 +1,4 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+declare exit_code_service="${1}"
+bashio::log.info "API service exited with code ${exit_code_service}"

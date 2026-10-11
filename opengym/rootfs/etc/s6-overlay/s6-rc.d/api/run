@@ -1,0 +1,24 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+
+bashio::log.info "Starting OpenGym API..."
+
+OPTIONS_FILE=/data/options.json
+if [ -f "${OPTIONS_FILE}" ]; then
+    export RP_ID="$(jq -r '.rp_id // "localhost"' "${OPTIONS_FILE}")"
+    export ORIGIN="$(jq -r '.origin // "http://localhost:8123"' "${OPTIONS_FILE}")"
+    export RP_NAME="$(jq -r '.rp_name // "OpenGym"' "${OPTIONS_FILE}")"
+    export FIRST_USER_ADMIN="$(jq -r 'if .first_user_admin == true then 1 else 0 end' "${OPTIONS_FILE}")"
+    export PASSWORD_LOGIN="$(jq -r 'if .password_login == true then 1 else 0 end' "${OPTIONS_FILE}")"
+    export INVITE_ONLY="$(jq -r 'if .invite_only == true then 1 else 0 end' "${OPTIONS_FILE}")"
+    export ALLOW_GUEST="$(jq -r 'if .allow_guest == true then 1 else 0 end' "${OPTIONS_FILE}")"
+    export DEFAULT_LANG="$(jq -r '.default_lang // ""' "${OPTIONS_FILE}")"
+fi
+
+export TRUST_PROXY=1
+export DATA_DIR=/data
+export PORT=3000
+export NODE_ENV=production
+
+cd /app
+exec node server.js

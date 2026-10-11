@@ -1,0 +1,107 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+
+bashio::log.info "Initializing OpenGym configuration..."
+
+OPTIONS_FILE=/data/options.json
+
+mkdir -p /data/uploads /etc/nginx/servers
+
+# Ingress server: only the Home Assistant Supervisor may reach it.
+cat > /etc/nginx/servers/ingress.conf << 'NGINX'
+server {
+    listen 0.0.0.0:8099 default_server;
+
+    include /etc/nginx/includes/server_params.conf;
+    include /etc/nginx/includes/proxy_params.conf;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location ^~ /api/ {
+        allow   172.30.32.2;
+        allow   127.0.0.1;
+        allow   ::1;
+        deny    all;
+
+        client_max_body_size 48m;
+        proxy_pass http://backend;
+    }
+
+    location / {
+        allow   172.30.32.2;
+        allow   127.0.0.1;
+        allow   ::1;
+        deny    all;
+
+        try_files $uri $uri/ /index.html;
+    }
+}
+NGINX
+
+cat > /etc/nginx/includes/upstream.conf << 'NGINX'
+upstream backend {
+    server 127.0.0.1:3000;
+}
+NGINX
+
+# Direct server on port 3005, reachable from the host/network once the port is
+# published. No allow/deny guard: this is the address the mobile app and any
+# non-Ingress client uses.
+SSL="$(jq -r 'if .ssl == true then "true" else "false" end' "${OPTIONS_FILE}" 2>/dev/null || echo false)"
+
+if [ "${SSL}" = "true" ]; then
+    CERTFILE="$(jq -r '.certfile // "fullchain.pem"' "${OPTIONS_FILE}")"
+    KEYFILE="$(jq -r '.keyfile // "privkey.pem"' "${OPTIONS_FILE}")"
+
+    if [ -f "/ssl/${CERTFILE}" ] && [ -f "/ssl/${KEYFILE}" ]; then
+        bashio::log.info "Direct access on 3005 enabled with SSL"
+        cat > /etc/nginx/servers/direct.conf << NGINX
+server {
+    listen 3005 ssl;
+    http2 on;
+
+    include /etc/nginx/includes/server_params.conf;
+    include /etc/nginx/includes/proxy_params.conf;
+    include /etc/nginx/includes/ssl_params.conf;
+
+    ssl_certificate /ssl/${CERTFILE};
+    ssl_certificate_key /ssl/${KEYFILE};
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location ^~ /api/ {
+        proxy_pass http://backend;
+    }
+
+    location / {
+        try_files \$uri \$uri/ /index.html;
+    }
+}
+NGINX
+    else
+        bashio::log.error "SSL enabled but /ssl/${CERTFILE} or /ssl/${KEYFILE} is missing; direct access on 3005 disabled"
+    fi
+else
+    bashio::log.info "Direct access on 3005 enabled (plain HTTP; put it behind TLS before exposing it publicly)"
+    cat > /etc/nginx/servers/direct.conf << 'NGINX'
+server {
+    listen 3005;
+
+    include /etc/nginx/includes/server_params.conf;
+    include /etc/nginx/includes/proxy_params.conf;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location ^~ /api/ {
+        proxy_pass http://backend;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+NGINX
+fi
