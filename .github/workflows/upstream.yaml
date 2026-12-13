@@ -44,6 +44,7 @@ jobs:
             echo "An open issue already tracks ${latest}."
             exit 0
           fi
-          gh issue create \
-            --title "${title}" \
-            --body "The Dockerfile packages OpenGym ${current}, but ${latest} is the latest upstream release. Bump \`OPEN_GYM_VERSION\`, change the first three parts of \`opengym/config.yaml\`, and add a new packaging revision."
+          body="$(printf '%s\n' \
+            "The Dockerfile packages OpenGym ${current}, but ${latest} is the latest upstream release." \
+            "Bump \`OPEN_GYM_VERSION\`, change the first three parts of \`opengym/config.yaml\`, and add a new packaging revision.")"
+          gh issue create --title "${title}" --body "${body}"
