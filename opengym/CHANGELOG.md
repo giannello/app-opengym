@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.6.3
+- Send hardening headers: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `X-Robots-Tag`, plus HSTS on the TLS direct port.
+- Add a lint workflow that runs actionlint, hadolint, shellcheck, and yamllint.
+- Publish a GitHub release with the changelog entry after each image release.
+- Note the Node 24 runtime in the Dockerfile so future upstream updates check it.
+
 ## 1.4.6.2
 - Move the S6 `user` bundle to `user-bundles.d`, as required by current S6 overlay releases.
 - Stop the container when the API or nginx crashes so the Supervisor watchdog can restart the app.

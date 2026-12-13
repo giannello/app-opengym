@@ -6,7 +6,9 @@ ARG OPEN_GYM_VERSION=1.4.6
 
 # hadolint ignore=DL3006
 FROM ghcr.io/duartesantos8/opengym-api:${OPEN_GYM_VERSION} AS api-src
+# hadolint ignore=DL3006
 FROM ghcr.io/duartesantos8/opengym-web:${OPEN_GYM_VERSION} AS web-src
+# hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -18,6 +20,10 @@ RUN \
         jq \
         curl \
         nodejs
+
+# Alpine 3.24 ships Node 24. Upstream builds its API with Node 26, but the app
+# is pure JavaScript; 1.4.6.x has been validated on Node 24 on a real install.
+# Revisit this when an upstream release needs a newer runtime.
 
 # Copy root filesystem (S6 services and nginx configuration only)
 COPY rootfs /
