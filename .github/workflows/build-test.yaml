@@ -76,6 +76,16 @@ jobs:
           push: "false"
           version: ${{ needs.prepare.outputs.version }}
 
+      - name: Check the Node version
+        shell: bash
+        run: |
+          version="$(docker run --rm --entrypoint node "${{ matrix.image }}:${{ needs.prepare.outputs.version }}" --version)"
+          echo "Node ${version}"
+          if [[ "${version}" != v26.* ]]; then
+            echo "::error::Expected Node 26, got ${version}"
+            exit 1
+          fi
+
       - name: Prepare smoke-test data
         shell: bash
         run: |

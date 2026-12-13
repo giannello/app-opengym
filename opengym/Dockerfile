@@ -19,11 +19,11 @@ RUN \
         nginx \
         jq \
         curl \
-        nodejs
+        nodejs-current
 
-# Alpine 3.24 ships Node 24. Upstream builds its API with Node 26, but the app
-# is pure JavaScript; 1.4.6.x has been validated on Node 24 on a real install.
-# Revisit this when an upstream release needs a newer runtime.
+# Alpine 3.24 keeps Node 24 in `nodejs` and Node 26 in `nodejs-current`.
+# Upstream builds its API with Node 26, so ship the same major version to stop
+# drifting from what the API is actually tested against.
 
 # Copy root filesystem (S6 services and nginx configuration only)
 COPY rootfs /

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.6.13
+- Run the API on Node 26 instead of Node 24. Alpine 3.24 ships Node 26 as `nodejs-current`; upstream OpenGym builds its API on Node 26, so the app now matches the runtime the API is tested against. CI asserts the major version and stops the container to exercise shutdown on 26.
+
 ## 1.4.6.12
 - Remove the `log_level` option. It only controlled the verbosity of the S6 startup scripts, never the OpenGym API itself, so setting it to `debug` produced no extra output. An option that cannot do what its name says is worse than no option.
 
