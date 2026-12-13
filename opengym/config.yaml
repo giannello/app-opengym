@@ -1,8 +1,10 @@
 ---
 name: OpenGym
-version: 0.1.1
+version: "1.4.6-1"
 slug: opengym
 description: Self-hosted gym & body-weight tracker
+# Prebuilt multi-arch image; the Supervisor pulls the tag that matches version.
+image: "ghcr.io/giannello/opengym"
 url: https://github.com/giannello/app-opengym
 ingress: true
 ingress_port: 8099

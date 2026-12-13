@@ -21,6 +21,13 @@ interface through Home Assistant **ingress**.
 > over plain `http://` on your LAN, enable **password sign-in** in the configuration so people
 > can still log in.
 
+## Versioning
+
+The app version mirrors the upstream OpenGym release with a packaging revision suffix:
+`1.4.6-1` is upstream OpenGym 1.4.6 plus packaging revision 1. Increase the suffix (`-2`,
+`-3`, ...) for Home Assistant-only fixes; change the first three parts when packaging a new
+upstream release.
+
 ## License
 
 This app repository is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE).
