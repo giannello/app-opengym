@@ -2,11 +2,18 @@ name: Test build
 
 on:
   pull_request:
+    paths:
+      - "opengym/**"
+      - ".github/workflows/build-test.yaml"
   workflow_dispatch:
 
 env:
   ARCHITECTURES: '["amd64"]'
   IMAGE_NAME: opengym
+
+concurrency:
+  group: test-build-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
