@@ -1,9 +1,6 @@
 #!/command/with-contenv bashio
 # shellcheck shell=bash
 
-# Honour the log_level option in the Supervisor log.
-bashio::log.level "$(bashio::config 'log_level' 'info')"
-
 bashio::log.info "Initializing OpenGym configuration..."
 
 mkdir -p /data/uploads /etc/nginx/servers

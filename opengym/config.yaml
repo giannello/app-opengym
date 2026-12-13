@@ -1,6 +1,6 @@
 ---
 name: OpenGym
-version: "1.4.6.11"
+version: "1.4.6.12"
 slug: opengym
 description: Self-hosted gym & body-weight tracker
 # Prebuilt multi-arch image; the Supervisor pulls the tag that matches version.
@@ -21,7 +21,6 @@ map:
 ports:
   3005/tcp: null
 options:
-  log_level: info
   rp_id: homeassistant.local
   origin: http://homeassistant.local:8123
   rp_name: OpenGym
@@ -34,7 +33,6 @@ options:
   certfile: fullchain.pem
   keyfile: privkey.pem
 schema:
-  log_level: list(trace|debug|info|notice|warning|error|fatal)?
   rp_id: str
   origin: str
   rp_name: str

@@ -2,12 +2,11 @@
 //
 // Modern bashio reads app options from the Supervisor over HTTP instead of
 // /data/options.json. Outside Home Assistant that endpoint does not exist, so
-// the container would stop with "Unknown log_level". Answer every request with
+// the app stops because it cannot read its options. Answer every request with
 // the same options payload; the app only needs /addons/self/options/config.
 const http = require("http");
 
 const data = {
-  log_level: "debug",
   rp_id: "localhost",
   origin: "http://localhost:8123",
   rp_name: "OpenGym",

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.6.12
+- Remove the `log_level` option. It only controlled the verbosity of the S6 startup scripts, never the OpenGym API itself, so setting it to `debug` produced no extra output. An option that cannot do what its name says is worse than no option.
+
 ## 1.4.6.11
 - Make the `log_level` option effective. It existed in the configuration but nothing read it; the app always logged at the default level.
 - Add the official Home Assistant app linter to CI, so `config.yaml` is checked against the Supervisor schema on every change.

@@ -82,7 +82,6 @@ jobs:
           mkdir -p smoke-data
           cat > smoke-data/options.json <<'JSON'
           {
-            "log_level": "debug",
             "rp_id": "localhost",
             "origin": "http://localhost:8123",
             "rp_name": "OpenGym",
