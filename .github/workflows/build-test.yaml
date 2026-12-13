@@ -1,0 +1,67 @@
+name: Test build
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  ARCHITECTURES: '["amd64"]'
+  IMAGE_NAME: opengym
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Read version and prepare matrix
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Read app version
+        id: version
+        shell: bash
+        run: |
+          version="$(sed -n 's/^version:[[:space:]]*//p' opengym/config.yaml | head -n1 | sed "s/[\"']//g" | tr -d '[:space:]')"
+          if [[ -z "${version}" ]]; then
+            echo "::error::Could not read version from opengym/config.yaml"
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare build matrix
+        id: matrix
+        uses: home-assistant/builder/actions/prepare-multi-arch-matrix@2026.09.0
+        with:
+          architectures: ${{ env.ARCHITECTURES }}
+          image-name: ${{ env.IMAGE_NAME }}
+
+  build:
+    name: Build ${{ matrix.arch }} image without pushing
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Build image
+        uses: home-assistant/builder/actions/build-image@2026.09.0
+        with:
+          arch: ${{ matrix.arch }}
+          build-args: |
+            BUILD_REF=${{ github.sha }}
+            BUILD_REPOSITORY=${{ github.repository }}
+          context: opengym
+          container-registry-password: ${{ github.token }}
+          cosign: "false"
+          image: ${{ matrix.image }}
+          image-tags: ${{ needs.prepare.outputs.version }}
+          push: "false"
+          version: ${{ needs.prepare.outputs.version }}
