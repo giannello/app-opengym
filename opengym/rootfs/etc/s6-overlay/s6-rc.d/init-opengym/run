@@ -3,8 +3,6 @@
 
 bashio::log.info "Initializing OpenGym configuration..."
 
-OPTIONS_FILE=/data/options.json
-
 mkdir -p /data/uploads /etc/nginx/servers
 
 # Ingress server: only the Home Assistant Supervisor may reach it.
@@ -14,6 +12,9 @@ server {
 
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
+
+    # The Supervisor is the only allowed client, so keep its forwarded chain.
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 
     root /usr/share/nginx/html;
     index index.html;
@@ -48,11 +49,9 @@ NGINX
 # Direct server on port 3005, reachable from the host/network once the port is
 # published. No allow/deny guard: this is the address the mobile app and any
 # non-Ingress client uses.
-SSL="$(jq -r 'if .ssl == true then "true" else "false" end' "${OPTIONS_FILE}" 2>/dev/null || echo false)"
-
-if [ "${SSL}" = "true" ]; then
-    CERTFILE="$(jq -r '.certfile // "fullchain.pem"' "${OPTIONS_FILE}")"
-    KEYFILE="$(jq -r '.keyfile // "privkey.pem"' "${OPTIONS_FILE}")"
+if bashio::config.true 'ssl'; then
+    CERTFILE="$(bashio::config 'certfile' 'fullchain.pem')"
+    KEYFILE="$(bashio::config 'keyfile' 'privkey.pem')"
 
     if [ -f "/ssl/${CERTFILE}" ] && [ -f "/ssl/${KEYFILE}" ]; then
         bashio::log.info "Direct access on 3005 enabled with SSL"
@@ -63,6 +62,10 @@ server {
 
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
+
+    # This port is reached directly, so never trust a client-supplied chain.
+    proxy_set_header X-Forwarded-For \$remote_addr;
+
     include /etc/nginx/includes/ssl_params.conf;
 
     ssl_certificate /ssl/${CERTFILE};
@@ -91,6 +94,9 @@ server {
 
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
+
+    # This port is reached directly, so never trust a client-supplied chain.
+    proxy_set_header X-Forwarded-For $remote_addr;
 
     root /usr/share/nginx/html;
     index index.html;

@@ -21,6 +21,14 @@ interface through Home Assistant **ingress**.
 > over plain `http://` on your LAN, enable **password sign-in** in the configuration so people
 > can still log in.
 
+## Your data
+
+Workouts, profiles, and media are stored in the app's private `/data` folder and are
+included in Home Assistant backups. They survive restarts and updates, but **uninstalling
+the app deletes them** — create a backup first. See the
+[app documentation](opengym/DOCS.md#data-and-backups) for the files involved and how to
+restore them.
+
 ## Versioning
 
 The app version mirrors the upstream OpenGym release with a fourth component for our own

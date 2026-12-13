@@ -27,8 +27,9 @@ COPY rootfs /
 COPY --from=api-src /app /app
 COPY --from=web-src /usr/share/nginx/html /usr/share/nginx/html
 
-# Ensure runtime data directories exist. /data itself is mounted by Home Assistant.
-RUN mkdir -p /data/uploads /coach-auth
+# Ensure the runtime data directory exists. /data itself is mounted by Home
+# Assistant; everything the API persists lives below it.
+RUN mkdir -p /data/uploads
 
 # Health check - check API
 HEALTHCHECK CMD curl --fail http://127.0.0.1:3000/api/health || exit 1
@@ -47,7 +48,7 @@ LABEL \
     io.hass.name="${BUILD_NAME}" \
     io.hass.description="${BUILD_DESCRIPTION}" \
     io.hass.arch="${BUILD_ARCH}" \
-    io.hass.type="addon" \
+    io.hass.type="app" \
     io.hass.version=${BUILD_VERSION} \
     org.opencontainers.image.title="${BUILD_NAME}" \
     org.opencontainers.image.description="${BUILD_DESCRIPTION}" \

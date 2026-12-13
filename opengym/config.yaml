@@ -1,6 +1,6 @@
 ---
 name: OpenGym
-version: "1.4.6.1"
+version: "1.4.6.2"
 slug: opengym
 description: Self-hosted gym & body-weight tracker
 # Prebuilt multi-arch image; the Supervisor pulls the tag that matches version.
@@ -11,7 +11,7 @@ ingress_port: 8099
 ingress_stream: true
 panel_icon: mdi:dumbbell
 startup: services
-homeassistant: 0.113.2
+homeassistant: 2024.1.0
 arch:
   - aarch64
   - amd64
@@ -20,12 +20,10 @@ map:
   - type: ssl
     read_only: true
 ports:
-  8099/tcp: null
   3005/tcp: null
-ports_description:
-  8099/tcp: Web interface (Not required for Ingress)
-  3005/tcp: Direct web & API access (mobile apps, public exposure)
+watchdog: "http://[HOST]:3000/api/health"
 options:
+  log_level: info
   rp_id: homeassistant.local
   origin: http://homeassistant.local:8123
   rp_name: OpenGym

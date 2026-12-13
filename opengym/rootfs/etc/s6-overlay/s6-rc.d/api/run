@@ -3,22 +3,25 @@
 
 bashio::log.info "Starting OpenGym API..."
 
-OPTIONS_FILE=/data/options.json
-if [ -f "${OPTIONS_FILE}" ]; then
-    export RP_ID="$(jq -r '.rp_id // "localhost"' "${OPTIONS_FILE}")"
-    export ORIGIN="$(jq -r '.origin // "http://localhost:8123"' "${OPTIONS_FILE}")"
-    export RP_NAME="$(jq -r '.rp_name // "OpenGym"' "${OPTIONS_FILE}")"
-    export FIRST_USER_ADMIN="$(jq -r 'if .first_user_admin == true then 1 else 0 end' "${OPTIONS_FILE}")"
-    export PASSWORD_LOGIN="$(jq -r 'if .password_login == true then 1 else 0 end' "${OPTIONS_FILE}")"
-    export INVITE_ONLY="$(jq -r 'if .invite_only == true then 1 else 0 end' "${OPTIONS_FILE}")"
-    export ALLOW_GUEST="$(jq -r 'if .allow_guest == true then 1 else 0 end' "${OPTIONS_FILE}")"
-    export DEFAULT_LANG="$(jq -r '.default_lang // ""' "${OPTIONS_FILE}")"
-fi
+export RP_ID="$(bashio::config 'rp_id' 'localhost')"
+export ORIGIN="$(bashio::config 'origin' 'http://localhost:8123')"
+export RP_NAME="$(bashio::config 'rp_name' 'OpenGym')"
+export FIRST_USER_ADMIN="$(bashio::config 'first_user_admin' false)"
+export PASSWORD_LOGIN="$(bashio::config 'password_login' true)"
+export INVITE_ONLY="$(bashio::config 'invite_only' false)"
+export ALLOW_GUEST="$(bashio::config 'allow_guest' true)"
+export DEFAULT_LANG="$(bashio::config 'default_lang' '')"
 
+# The API runs behind the bundled nginx on the same container.
 export TRUST_PROXY=1
+
+# The upstream Coach target needs an extra runtime and a dedicated `coach`
+# user that this image does not ship, so keep the feature explicitly off.
+export COACH_DISABLED=1
+
 export DATA_DIR=/data
 export PORT=3000
 export NODE_ENV=production
 
-cd /app
+cd /app || bashio::exit.nok "The OpenGym API is missing from the image"
 exec node server.js

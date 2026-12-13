@@ -1,0 +1,52 @@
+configuration:
+  log_level:
+    name: Log level
+    description: How much detail the app writes to the Supervisor log.
+  rp_id:
+    name: Passkey domain
+    description: >-
+      Bare hostname used for passkeys, without a scheme or port. It must match
+      the address you use to open OpenGym, for example homeassistant.local or
+      gym.example.com.
+  origin:
+    name: Origin
+    description: >-
+      Full origin the browser uses, including scheme and port if they are not
+      the defaults, for example https://gym.example.com.
+  rp_name:
+    name: Passkey display name
+    description: Name shown by the browser when it asks to create or use a passkey.
+  first_user_admin:
+    name: First user is admin
+    description: >-
+      Make the first profile created on a fresh instance the owner and an
+      administrator.
+  password_login:
+    name: Allow password sign-in
+    description: >-
+      Let people sign in with a password in addition to passkeys. Useful when
+      Home Assistant is reached over plain HTTP, where passkeys do not work.
+  invite_only:
+    name: Invite only
+    description: Require an invite code before a new profile can be created.
+  allow_guest:
+    name: Allow guest access
+    description: Let people use the app without creating a profile.
+  default_lang:
+    name: Default language
+    description: >-
+      Initial interface language for new visitors, as a language tag such as
+      en, de, or pt-BR. Leave empty to use the browser language.
+  ssl:
+    name: Enable TLS on port 3005
+    description: >-
+      Serve the direct access port over HTTPS using the certificate and key from
+      the Home Assistant SSL folder. Ingress is not affected.
+  certfile:
+    name: Certificate file
+    description: Certificate file name inside the Home Assistant SSL folder.
+  keyfile:
+    name: Private key file
+    description: Private key file name inside the Home Assistant SSL folder.
+network:
+  3005/tcp: Direct web and API access for mobile apps and reverse proxies

@@ -1,6 +1,18 @@
-# Home Assistant Add-on: OpenGym
+# Home Assistant App: OpenGym
 
-OpenGym runs both the API and nginx in one container under S6 overlay. Access via Home Assistant ingress.
+OpenGym is a self-hosted gym and body-weight tracker. This app packages the upstream
+OpenGym API and web frontend in a single container under S6 overlay and exposes the
+web interface through Home Assistant ingress.
+
+## Installation
+
+1. Add `https://github.com/giannello/opengym-ha` as an app repository.
+2. Install **OpenGym**.
+3. Set `rp_id` and `origin` to match the address you use to reach Home Assistant.
+4. Start the app and open it from the sidebar.
+
+Passkeys (WebAuthn) require HTTPS, or `localhost`. When Home Assistant is reached over
+plain HTTP on the LAN, keep password sign-in enabled so people can still log in.
 
 ## Configuration
 
@@ -8,29 +20,86 @@ OpenGym runs both the API and nginx in one container under S6 overlay. Access vi
 |---|---|---|---|---|
 | `log_level` | str | No | `info` | Log verbosity |
 | `rp_id` | str | Yes | `homeassistant.local` | Bare hostname for passkeys |
-| `origin` | str | Yes | `http://homeassistant.local:8123` | Full origin browser uses |
+| `origin` | str | Yes | `http://homeassistant.local:8123` | Full origin the browser uses |
 | `rp_name` | str | No | `OpenGym` | Passkey display name |
-| `first_user_admin` | bool | No | `false` | First profile becomes admin |
+| `first_user_admin` | bool | No | `false` | First profile becomes owner and admin |
 | `password_login` | bool | No | `true` | Allow password sign-in |
-| `invite_only` | bool | No | `false` | Require invite code |
+| `invite_only` | bool | No | `false` | Require an invite code |
 | `allow_guest` | bool | No | `true` | Allow guest access |
-| `default_lang` | str | No | empty | Default UI language |
+| `default_lang` | str | No | empty | Default UI language (for example `pt-BR`) |
 | `ssl` | bool | No | `false` | Terminate TLS in nginx for the direct port |
-| `certfile` | str | No | `fullchain.pem` | Certificate in `/ssl` (when `ssl: true`) |
-| `keyfile` | str | No | `privkey.pem` | Private key in `/ssl` (when `ssl: true`) |
+| `certfile` | str | No | `fullchain.pem` | Certificate in the Home Assistant SSL folder |
+| `keyfile` | str | No | `privkey.pem` | Private key in the Home Assistant SSL folder |
+
+`rp_id` must be a bare hostname: no scheme, no port, no path. `origin` must be the full
+origin users see in the browser. Both have to match the public address, otherwise the
+browser refuses to create or use a passkey.
 
 ## Ingress
 
-Accessible from the HA sidebar. nginx proxies requests to the API on `localhost:3000`.
+The app appears in the Home Assistant sidebar. nginx proxies requests to the API on
+`localhost:3000`. Ingress needs no published port and is restricted to the Supervisor.
 
 ## Direct access (port 3005)
 
-Publish container port `3005/tcp` in the add-on **Network** settings to expose the web UI and API to clients that are not behind Home Assistant ingress (for example the mobile app, or a reverse proxy on your LAN).
+Enable port `3005/tcp` in the app **Network** settings to expose the web UI and API to
+clients outside Home Assistant ingress, such as the mobile app or a reverse proxy.
 
-- With `ssl: false` (default), nginx serves plain HTTP on 3005. Put it behind a TLS-terminating reverse proxy before exposing it to the public internet.
-- With `ssl: true`, nginx terminates TLS itself using `certfile`/`keyfile` from Home Assistant's `/ssl` directory.
+- With `ssl: false` (default), nginx serves plain HTTP on 3005. Put it behind a
+  TLS-terminating reverse proxy before exposing it to the internet.
+- With `ssl: true`, nginx terminates TLS itself using `certfile` and `keyfile` from the
+  Home Assistant SSL folder.
 
-For passkey (WebAuthn) sign-in the `rp_id` and `origin` options must match the public address clients use.
+The direct port overwrites `X-Forwarded-For` with the peer address, so clients cannot
+spoof their address through a forwarded header.
+
+## Data and backups
+
+Everything OpenGym persists lives in the app's private `/data` folder:
+
+| Path | Contents |
+|---|---|
+| `/data/db.json` | Profiles, workouts, passkey credentials, invites |
+| `/data/db.json.bak` | Previous copy of the database |
+| `/data/uploads/` | Workout photos and other media |
+| `/data/secret` | Key material for integrations |
+| `/data/vapid.json` | Web-push keys |
+| `/data/coach.json` | Coach settings |
+| `/data/org.json` | Organization and studio data |
+| `/data/share/` | Per-profile sharing log |
+| `/data/integrations/` | Integration credentials |
+| `/data/state-<profile>.json`, `/data/watch-<profile>.json` | Per-profile sync state |
+| `/data/options.json` | App options managed by the Supervisor |
+
+`/data` survives restarts, updates, and reboots. **Uninstalling the app deletes it.**
+Create a backup before uninstalling:
+
+1. Go to **Settings → System → Backups → Create backup**.
+2. Choose a partial backup and select **OpenGym**, or make a full backup.
+3. After reinstalling, restore that backup.
+
+The database is written atomically and keeps the previous version as `db.json.bak`, so a
+hot backup is normally consistent. Backups stop the app only if you set `backup: cold`.
+
+## Coach
+
+The upstream Coach feature is disabled in this image because it needs an additional
+provider runtime and a dedicated `coach` user that the packaged API image does not
+include. Workout tracking, profiles, media, and sharing are not affected.
+
+## Versioning
+
+The app version mirrors the upstream OpenGym release with a fourth component for the
+packaging revision. `1.4.6.1` is upstream OpenGym 1.4.6, packaging revision 1. Increase
+the fourth component (`1.4.6.2`, ...) for Home Assistant-only fixes, and change the first
+three when packaging a new upstream release.
+
+## Support
+
+Report packaging issues at
+[github.com/giannello/opengym-ha/issues](https://github.com/giannello/opengym-ha/issues).
+Report upstream OpenGym bugs at
+[github.com/DuarteSantos8/openGym/issues](https://github.com/DuarteSantos8/openGym/issues).
 
 ## License
 
