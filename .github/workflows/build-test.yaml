@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "opengym/**"
+      - ".github/smoke/**"
       - ".github/workflows/build-test.yaml"
   workflow_dispatch:
 
@@ -100,10 +101,14 @@ jobs:
         shell: bash
         run: |
           docker run --detach --name opengym-smoke \
+            --add-host supervisor:127.0.0.1 \
             --publish 3000:3000 \
             --publish 8099:8099 \
             --volume "${PWD}/smoke-data:/data" \
-            "${{ matrix.image }}:${{ needs.prepare.outputs.version }}"
+            --volume "${PWD}/.github/smoke/supervisor-mock.js:/mock-supervisor.js:ro" \
+            --entrypoint /bin/bash \
+            "${{ matrix.image }}:${{ needs.prepare.outputs.version }}" \
+            -c 'node /mock-supervisor.js & exec /init'
 
       - name: Wait for the API and check ingress
         shell: bash
