@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Lint app configuration
-        uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
+        uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98  # v2.21.3
         with:
           path: ./opengym
 
