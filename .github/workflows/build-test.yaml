@@ -96,6 +96,7 @@ jobs:
             "origin": "http://localhost:8123",
             "rp_name": "OpenGym",
             "first_user_admin": false,
+            "admin_uids": "",
             "password_login": true,
             "invite_only": false,
             "allow_guest": true,
@@ -137,6 +138,15 @@ jobs:
           if [[ "${code}" != "403" ]]; then
             echo "::error::Ingress returned ${code}, expected 403 for a non-Supervisor client"
             docker logs opengym-smoke || true
+            exit 1
+          fi
+
+      - name: Check the Coach is not force-disabled
+        shell: bash
+        run: |
+          env="$(docker exec opengym-smoke sh -c 'for f in /proc/[0-9]*/environ; do tr "\0" "\n" < "$f" 2>/dev/null; done' || true)"
+          if grep -qx 'COACH_DISABLED=1' <<<"${env}"; then
+            echo "::error::COACH_DISABLED=1 is set; the Coach would stay off"
             exit 1
           fi
 

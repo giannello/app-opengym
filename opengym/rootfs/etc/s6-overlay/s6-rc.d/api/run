@@ -7,6 +7,7 @@ export RP_ID="$(bashio::config 'rp_id' 'localhost')"
 export ORIGIN="$(bashio::config 'origin' 'http://localhost:8123')"
 export RP_NAME="$(bashio::config 'rp_name' 'OpenGym')"
 export FIRST_USER_ADMIN="$(bashio::config 'first_user_admin' false)"
+export ADMIN_UIDS="$(bashio::config 'admin_uids' '')"
 export PASSWORD_LOGIN="$(bashio::config 'password_login' true)"
 export INVITE_ONLY="$(bashio::config 'invite_only' false)"
 export ALLOW_GUEST="$(bashio::config 'allow_guest' true)"
@@ -15,9 +16,11 @@ export DEFAULT_LANG="$(bashio::config 'default_lang' '')"
 # The API runs behind the bundled nginx on the same container.
 export TRUST_PROXY=1
 
-# The upstream Coach target needs an extra runtime and a dedicated `coach`
-# user that this image does not ship, so keep the feature explicitly off.
-export COACH_DISABLED=1
+# The Coach's plain-HTTPS providers (Anthropic, OpenAI, Gemini, OpenRouter and
+# any OpenAI-compatible endpoint) run inside this image without an extra
+# runtime. The Claude Agent SDK and Codex CLI providers need the upstream
+# `coach` image target, which is not packaged here; they fail with a clear
+# message instead of being hidden, so no kill switch is set.
 
 export DATA_DIR=/data
 export PORT=3000

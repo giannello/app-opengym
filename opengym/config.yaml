@@ -1,6 +1,6 @@
 ---
 name: OpenGym
-version: "1.4.6.13"
+version: "1.4.6.14"
 slug: opengym
 description: Self-hosted gym & body-weight tracker
 # Prebuilt multi-arch image; the Supervisor pulls the tag that matches version.
@@ -25,6 +25,7 @@ options:
   origin: http://homeassistant.local:8123
   rp_name: OpenGym
   first_user_admin: false
+  admin_uids: ""
   password_login: true
   invite_only: false
   allow_guest: true
@@ -37,6 +38,7 @@ schema:
   origin: str
   rp_name: str
   first_user_admin: bool
+  admin_uids: str?
   password_login: bool
   invite_only: bool
   allow_guest: bool

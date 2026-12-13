@@ -22,6 +22,7 @@ plain HTTP on the LAN, keep password sign-in enabled so people can still log in.
 | `origin` | str | Yes | `http://homeassistant.local:8123` | Full origin the browser uses |
 | `rp_name` | str | No | `OpenGym` | Passkey display name |
 | `first_user_admin` | bool | No | `false` | First profile becomes owner and admin |
+| `admin_uids` | str | No | empty | Comma-separated Account IDs that also get the admin dashboard |
 | `password_login` | bool | No | `true` | Allow password sign-in |
 | `invite_only` | bool | No | `false` | Require an invite code |
 | `allow_guest` | bool | No | `true` | Allow guest access |
@@ -82,9 +83,27 @@ hot backup is normally consistent. Backups stop the app only if you set `backup:
 
 ## Coach
 
-The upstream Coach feature is disabled in this image because it needs an additional
-provider runtime and a dedicated `coach` user that the packaged API image does not
-include. Workout tracking, profiles, media, and sharing are not affected.
+The optional AI Coach is available. Enable it in **Settings → Account → Admin dashboard →
+AI Coach**: choose a provider, paste its API key (or the endpoint URL for a model on your
+own network), run **Test the Coach**, then switch the card on. Each person then opens
+**Plan → Coach** and accepts the consent screen before the first question.
+
+These providers run over plain HTTPS inside this image and need no extra runtime:
+
+- Anthropic, OpenAI, Gemini and OpenRouter API keys
+- Any OpenAI-compatible endpoint, such as Ollama or LM Studio on your network
+- The ChatGPT plan provider is a preview and stays off in this image
+
+The **Claude (Anthropic)** Agent SDK and **Codex (OpenAI)** CLI providers are not available.
+They need the upstream `coach` image target with its extra runtime and dedicated `coach`
+user, which this packaging does not ship. Selecting them fails with a clear message.
+
+Provider credentials are encrypted in `/data/coach.json` and therefore travel with Home
+Assistant backups, like the rest of the app data. A local endpoint without a key stores no
+credential. Upstream documentation: [docs/AI_COACH.md](https://github.com/DuarteSantos8/openGym/blob/main/docs/AI_COACH.md).
+
+The admin dashboard needs an admin. If no profile has it, copy your Account ID from
+**Settings → Account → Account ID**, put it in the `admin_uids` option, and restart the app.
 
 ## Security
 

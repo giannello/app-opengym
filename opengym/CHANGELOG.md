@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.6.14
+- Enable the AI Coach. Upstream added plain-HTTPS providers (Anthropic, OpenAI, Gemini, OpenRouter, any OpenAI-compatible endpoint such as Ollama or LM Studio) that run inside the API image with no extra runtime, so the unconditional kill switch is gone. The Claude Agent SDK and Codex CLI providers still need the upstream `coach` image target and fail with a clear message.
+- Add the `admin_uids` option: comma-separated Account IDs that get the admin dashboard. Needed to reach the Coach card when the first profile was created before `first_user_admin` was on.
+
 ## 1.4.6.13
 - Run the API on Node 26 instead of Node 24. Alpine 3.24 ships Node 26 as `nodejs-current`; upstream OpenGym builds its API on Node 26, so the app now matches the runtime the API is tested against. CI asserts the major version and stops the container to exercise shutdown on 26.
 

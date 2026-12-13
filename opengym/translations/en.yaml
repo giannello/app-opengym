@@ -18,6 +18,12 @@ configuration:
     description: >-
       Make the first profile created on a fresh instance the owner and an
       administrator.
+  admin_uids:
+    name: Admin user IDs
+    description: >-
+      Comma-separated Account IDs that get the admin dashboard, for profiles
+      created before First user is admin was on. Copy an Account ID from
+      Settings -> Account in the app.
   password_login:
     name: Allow password sign-in
     description: >-
