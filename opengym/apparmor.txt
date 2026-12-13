@@ -5,9 +5,8 @@
 # has to match the slug.
 #
 # The outer profile covers S6 and the shell scripts. Node and nginx get their
-# own profiles so their file access can be narrowed separately. Both child
-# profiles are in complain mode for now: they log what enforcement would block
-# instead of blocking it, until the rules have been checked against real use.
+# own enforced profiles, so a problem in either process cannot reach the other
+# process's files or the container's setup scripts.
 profile opengym flags=(attach_disconnected,mediate_deleted) {
   #include <abstractions/base>
 
@@ -41,7 +40,7 @@ profile opengym flags=(attach_disconnected,mediate_deleted) {
   /usr/bin/node cx -> opengym_node,
   /usr/sbin/nginx cx -> opengym_nginx,
 
-  profile opengym_node flags=(attach_disconnected,mediate_deleted,complain) {
+  profile opengym_node flags=(attach_disconnected,mediate_deleted) {
     #include <abstractions/base>
     #include <abstractions/nameservice>
 
@@ -49,10 +48,11 @@ profile opengym flags=(attach_disconnected,mediate_deleted) {
     network,
     capability,
 
-    /usr/bin/node r,
+    /usr/bin/node mr,
     /usr/lib/** mr,
     /lib/** mr,
-    /app/** r,
+    /app/** mr,
+    /data/ r,
     /data/** rw,
     /etc/** r,
     /ssl/** r,
@@ -66,7 +66,7 @@ profile opengym flags=(attach_disconnected,mediate_deleted) {
     /run/** rwk,
   }
 
-  profile opengym_nginx flags=(attach_disconnected,mediate_deleted,complain) {
+  profile opengym_nginx flags=(attach_disconnected,mediate_deleted) {
     #include <abstractions/base>
     #include <abstractions/nameservice>
 
@@ -83,9 +83,12 @@ profile opengym flags=(attach_disconnected,mediate_deleted) {
     /ssl/** r,
     /var/lib/nginx/** rwk,
     /var/cache/nginx/** rwk,
+    /var/log/nginx/ rw,
+    /var/log/nginx/** rwk,
     /run/** rwk,
     /dev/urandom r,
     /dev/null rw,
+    /proc/1/fd/1 rw,
     /proc/** r,
     /tmp/** rwk,
   }

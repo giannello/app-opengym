@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.6.7
+- Enforce the node and nginx AppArmor profiles.
+- Add the paths the complain-mode audit log showed: the `/data` directory itself, node's executable mmap, `/var/log/nginx`, and `/proc/1/fd/1`.
+
 ## 1.4.6.6
 - Re-enable AppArmor. The profile now allows capabilities, which fixes the `dac_override` denial that stopped nginx writing `/var/lib/nginx`.
 - Run node and nginx under separate AppArmor profiles in complain mode, so their rules can be tuned from the host audit log before they are enforced.
