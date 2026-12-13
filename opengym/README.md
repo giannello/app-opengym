@@ -1,5 +1,15 @@
 # Home Assistant App: OpenGym
 
-Self-hosted gym & body-weight tracker running in a single container. Provides both the API backend and web frontend with Home Assistant ingress.
+Self-hosted gym and body-weight tracker, running in a single container. It packages the
+upstream OpenGym API and web frontend behind Home Assistant ingress.
+
+- Workout logging, routines, body-weight tracking, and progress history
+- Photos and other media attached to workouts
+- Passkey (WebAuthn) and password sign-in, invites, and guest access
+- Direct web and API access on port 3005 for the mobile app or a reverse proxy
+
+Your data lives in the app's private `/data` folder and is included in Home Assistant
+backups. Uninstalling the app deletes it, so create a backup first. See
+[DOCS.md](DOCS.md#data-and-backups) for details.
 
 Licensed under AGPL-3.0-or-later. See the [LICENSE](../LICENSE) in the repository root.
