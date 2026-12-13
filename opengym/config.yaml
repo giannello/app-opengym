@@ -3,7 +3,7 @@ name: OpenGym
 version: 0.1.1
 slug: opengym
 description: Self-hosted gym & body-weight tracker
-url: https://github.com/your-username/app-opengym
+url: https://github.com/giannello/app-opengym
 ingress: true
 ingress_port: 8099
 ingress_stream: true

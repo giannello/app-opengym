@@ -1,18 +1,20 @@
 # OpenGym App
 
-Home Assistant add-on that runs the self-hosted [OpenGym](https://github.com/DuarteSantos8/openGym)
+Home Assistant app that runs the self-hosted [OpenGym](https://github.com/DuarteSantos8/openGym)
 gym & body-weight tracker in a single container.
 
-This add-on bundles both the API backend and the nginx frontend, and exposes the web
+This app bundles both the API backend and the nginx frontend, and exposes the web
 interface through Home Assistant **ingress**.
+
+[![Open your Home Assistant instance and show the app repository.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgiannello%2Fapp-opengym)
 
 ## Installation
 
-1. In Home Assistant, go to **Settings → Add-ons → Add-on Store → ⋮ → Repositories**.
-2. Add the URL of this repository.
+1. In Home Assistant, go to **Settings → Apps → Install app → ⋮ → Repositories**.
+2. Add `https://github.com/giannello/app-opengym`.
 3. Install **OpenGym**.
 4. Configure `rp_id` and `origin` to match the URL/hostname you use to reach Home Assistant.
-5. Start the add-on and open it from the sidebar.
+5. Start the app and open it from the sidebar.
 
 > [!IMPORTANT]
 > Passkeys (WebAuthn) only work over HTTPS (or `localhost`). If Home Assistant is reached
