@@ -34,4 +34,4 @@ For passkey (WebAuthn) sign-in the `rp_id` and `origin` options must match the p
 
 ## License
 
-Licensed under the [GNU Affero General Public License v3.0 or later](https://github.com/giannello/app-opengym/blob/main/LICENSE).
+Licensed under the [GNU Affero General Public License v3.0 or later](https://github.com/giannello/opengym-ha/blob/main/LICENSE).

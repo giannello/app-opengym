@@ -39,7 +39,7 @@ ARG BUILD_DATE=unknown
 ARG BUILD_DESCRIPTION="Self-hosted gym & body-weight tracker"
 ARG BUILD_NAME="OpenGym"
 ARG BUILD_REF=dev
-ARG BUILD_REPOSITORY=giannello/app-opengym
+ARG BUILD_REPOSITORY=giannello/opengym-ha
 ARG BUILD_VERSION=dev
 
 # Labels

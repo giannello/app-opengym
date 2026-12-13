@@ -6,12 +6,12 @@ gym & body-weight tracker in a single container.
 This app bundles both the API backend and the nginx frontend, and exposes the web
 interface through Home Assistant **ingress**.
 
-[![Open your Home Assistant instance and show the app repository.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgiannello%2Fapp-opengym)
+[![Open your Home Assistant instance and show the app repository.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgiannello%2Fopengym-ha)
 
 ## Installation
 
 1. In Home Assistant, go to **Settings → Apps → Install app → ⋮ → Repositories**.
-2. Add `https://github.com/giannello/app-opengym`.
+2. Add `https://github.com/giannello/opengym-ha`.
 3. Install **OpenGym**.
 4. Configure `rp_id` and `origin` to match the URL/hostname you use to reach Home Assistant.
 5. Start the app and open it from the sidebar.
