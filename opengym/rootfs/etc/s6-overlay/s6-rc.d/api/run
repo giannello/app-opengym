@@ -24,4 +24,6 @@ export PORT=3000
 export NODE_ENV=production
 
 cd /app || bashio::exit.nok "The OpenGym API is missing from the image"
-exec node server.js
+# The preload drains in-flight requests and exits 0 on SIGTERM; upstream has no
+# signal handling, so without it S6 kills the API and reports exit code 256.
+exec node --require /usr/local/lib/opengym/shutdown.cjs server.js

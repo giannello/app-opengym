@@ -52,6 +52,8 @@ profile opengym flags=(attach_disconnected,mediate_deleted) {
     /usr/lib/** mr,
     /lib/** mr,
     /app/** mr,
+    /usr/local/lib/opengym/ r,
+    /usr/local/lib/opengym/** r,
     /data/ r,
     /data/** rw,
     /etc/** r,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.6.8
+- Stop the API gracefully: on `SIGTERM` it drains in-flight requests and exits `0`, instead of being killed mid-request and reported as exit code `256`.
+- Do not record a failure code when S6 stops the API or nginx on purpose, so stopping the app stays a clean stop.
+
 ## 1.4.6.7
 - Enforce the node and nginx AppArmor profiles.
 - Add the paths the complain-mode audit log showed: the `/data` directory itself, node's executable mmap, `/var/log/nginx`, and `/proc/1/fd/1`.
