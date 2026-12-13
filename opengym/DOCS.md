@@ -18,7 +18,7 @@ plain HTTP on the LAN, keep password sign-in enabled so people can still log in.
 
 | Option | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `log_level` | str | No | `info` | Log verbosity |
+| `log_level` | str | No | `info` | Log verbosity: `trace`, `debug`, `info`, `notice`, `warning`, `error`, `fatal` |
 | `rp_id` | str | Yes | `homeassistant.local` | Bare hostname for passkeys |
 | `origin` | str | Yes | `http://homeassistant.local:8123` | Full origin the browser uses |
 | `rp_name` | str | No | `OpenGym` | Passkey display name |
