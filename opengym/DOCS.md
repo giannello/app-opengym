@@ -94,9 +94,12 @@ These providers run over plain HTTPS inside this image and need no extra runtime
 - Any OpenAI-compatible endpoint, such as Ollama or LM Studio on your network
 - The ChatGPT plan provider is a preview and stays off in this image
 
-The **Claude (Anthropic)** Agent SDK and **Codex (OpenAI)** CLI providers are not available.
-They need the upstream `coach` image target with its extra runtime and dedicated `coach`
-user, which this packaging does not ship. Selecting them fails with a clear message.
+**Not supported: the Claude (Anthropic) Agent SDK and Codex (OpenAI) CLI providers.** They
+require the upstream `coach` image target, which adds the Agent SDK and Codex CLI runtimes,
+`bubblewrap`, a dedicated unprivileged `coach` user, and a persistent `/coach-auth` directory
+for their login caches. This app packages the regular API image and will not add that runtime.
+The provider chips stay visible; testing or using one reports that the runtime is unavailable.
+Use an API key for Anthropic, OpenAI or Gemini, or an OpenAI-compatible endpoint instead.
 
 Provider credentials are encrypted in `/data/coach.json` and therefore travel with Home
 Assistant backups, like the rest of the app data. A local endpoint without a key stores no
