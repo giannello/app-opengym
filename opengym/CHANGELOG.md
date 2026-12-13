@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.6.4
+- Add an AppArmor profile and enable AppArmor, replacing Docker's default profile on Home Assistant OS and Supervised installs.
+
 ## 1.4.6.3
 - Send hardening headers: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `X-Robots-Tag`, plus HSTS on the TLS direct port.
 - Add a lint workflow that runs actionlint, hadolint, shellcheck, and yamllint.

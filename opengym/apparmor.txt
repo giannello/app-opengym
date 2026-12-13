@@ -1,0 +1,35 @@
+#include <tunables/global>
+
+# AppArmor profile for the OpenGym app. The Supervisor replaces the profile
+# name with the app ID when it loads the file, so it must match the slug.
+#
+# This first layer keeps file access broad and confines what the container can
+# signal. Narrowing files and capabilities per process means adding child
+# profiles for node and nginx, which needs audit-log testing on a real host.
+profile opengym flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # No capability rules on purpose: AppArmor then leaves capabilities alone,
+  # so this profile cannot break nginx binding or S6 dropping privileges.
+  file,
+  signal (send) set=(kill,term,int,hup,cont,quit,usr1,usr2),
+
+  # S6 overlay
+  /init ix,
+  /bin/** ix,
+  /usr/bin/** ix,
+  /usr/sbin/** ix,
+  /run/{s6,s6-rc*,service}/** ix,
+  /package/** ix,
+  /command/** ix,
+  /etc/s6-overlay/** rwix,
+  /run/{,**} rwk,
+  /dev/tty rw,
+
+  # Bashio
+  /usr/lib/bashio/** ix,
+  /tmp/** rwk,
+
+  # App options and persisted data
+  /data/** rw,
+}
