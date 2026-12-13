@@ -3,6 +3,7 @@
 ## 1.4.6.11
 - Make the `log_level` option effective. It existed in the configuration but nothing read it; the app always logged at the default level.
 - Add the official Home Assistant app linter to CI, so `config.yaml` is checked against the Supervisor schema on every change.
+- Drop `ingress_port` (it only repeated the default 8099) and the obsolete `watchdog` key; the image already declares a Docker `HEALTHCHECK` on the same endpoint.
 
 ## 1.4.6.10
 - Drop the custom AppArmor profile and run under Docker's default profile, like the official apps. The custom profile kept blocking processes, first nginx writing `/var/lib/nginx` and then opening `/proc/1/fd/1`, to the point of crash loops.

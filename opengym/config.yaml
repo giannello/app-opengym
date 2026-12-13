@@ -7,7 +7,6 @@ description: Self-hosted gym & body-weight tracker
 image: "ghcr.io/giannello/opengym"
 url: https://github.com/giannello/opengym-ha
 ingress: true
-ingress_port: 8099
 ingress_stream: true
 panel_icon: mdi:dumbbell
 startup: services
@@ -21,7 +20,6 @@ map:
     read_only: true
 ports:
   3005/tcp: null
-watchdog: "http://[HOST]:3000/api/health"
 options:
   log_level: info
   rp_id: homeassistant.local
