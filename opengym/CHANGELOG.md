@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.6.10
+- Fix nginx startup under AppArmor: it logs to stderr instead of opening `/proc/1/fd/1`, which the profile denies because the kernel resolves that path to a pipe.
+- Use a transparent-background icon, so it sits on the app store card instead of carrying its own dark square.
+
 ## 1.4.6.9
 - Replace the app logo with the upstream light-background logo. The previous one was a light wordmark, so it was invisible in the app details header on Home Assistant's light theme.
 
