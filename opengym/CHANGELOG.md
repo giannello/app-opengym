@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.6.9
+- Replace the app logo with the upstream light-background logo. The previous one was a light wordmark, so it was invisible in the app details header on Home Assistant's light theme.
+
 ## 1.4.6.8
 - Stop the API gracefully: on `SIGTERM` it drains in-flight requests and exits `0`, instead of being killed mid-request and reported as exit code `256`.
 - Do not record a failure code when S6 stops the API or nginx on purpose, so stopping the app stays a clean stop.
