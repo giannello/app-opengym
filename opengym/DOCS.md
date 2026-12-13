@@ -31,3 +31,7 @@ Publish container port `3005/tcp` in the add-on **Network** settings to expose t
 - With `ssl: true`, nginx terminates TLS itself using `certfile`/`keyfile` from Home Assistant's `/ssl` directory.
 
 For passkey (WebAuthn) sign-in the `rp_id` and `origin` options must match the public address clients use.
+
+## License
+
+Licensed under the [GNU Affero General Public License v3.0 or later](https://github.com/giannello/app-opengym/blob/main/LICENSE).

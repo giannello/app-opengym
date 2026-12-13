@@ -20,3 +20,9 @@ interface through Home Assistant **ingress**.
 > Passkeys (WebAuthn) only work over HTTPS (or `localhost`). If Home Assistant is reached
 > over plain `http://` on your LAN, enable **password sign-in** in the configuration so people
 > can still log in.
+
+## License
+
+This app repository is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE).
+It packages the upstream [OpenGym](https://github.com/DuarteSantos8/openGym) project, which is also
+AGPL-3.0.
