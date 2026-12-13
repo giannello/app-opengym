@@ -14,12 +14,10 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Setup base
 RUN \
     apk add --no-cache \
-        nginx=1.30.4-r1 \
-        yq-go=4.53.3-r1 \
+        nginx \
         jq \
         curl \
-        nodejs \
-        npm
+        nodejs
 
 # Copy root filesystem (S6 services and nginx configuration only)
 COPY rootfs /
