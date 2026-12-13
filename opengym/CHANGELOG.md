@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.4.6.4
+- Add the upstream OpenGym app icon, so the app store and sidebar show it.
 - Add an AppArmor profile and enable AppArmor, replacing Docker's default profile on Home Assistant OS and Supervised installs.
 
 ## 1.4.6.3
