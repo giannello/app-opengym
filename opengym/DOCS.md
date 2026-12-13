@@ -91,7 +91,7 @@ include. Workout tracking, profiles, media, and sharing are not affected.
 
 The app does not use privileged mode, host networking, or the Docker socket. Only the Home Assistant SSL folder is mapped, read-only.
 
-The image ships an AppArmor profile on Home Assistant OS and Supervised installs. Node and nginx run under separate, enforced profiles: they can read the system, `/app`, and `/data`, write only to their own data, temporary, and log paths, and nothing outside those rules.
+No custom AppArmor profile is shipped. On Home Assistant OS and Supervised installs the container runs under Docker's default AppArmor profile, the same posture as the official apps. Container installs follow the host's Docker configuration.
 
 ## Versioning
 

@@ -1,7 +1,8 @@
 # Changelog
 
 ## 1.4.6.10
-- Fix nginx startup under AppArmor: it logs to stderr instead of opening `/proc/1/fd/1`, which the profile denies because the kernel resolves that path to a pipe.
+- Drop the custom AppArmor profile and run under Docker's default profile, like the official apps. The custom profile kept blocking processes, first nginx writing `/var/lib/nginx` and then opening `/proc/1/fd/1`, to the point of crash loops.
+- Log nginx to stderr instead of `/proc/1/fd/1`; as a file that path resolves to a pipe, so no profile rule can match it.
 - Use a transparent-background icon, so it sits on the app store card instead of carrying its own dark square.
 
 ## 1.4.6.9
