@@ -1,6 +1,6 @@
 ---
 name: OpenGym
-version: "1.4.6.4"
+version: "1.4.6.5"
 slug: opengym
 description: Self-hosted gym & body-weight tracker
 # Prebuilt multi-arch image; the Supervisor pulls the tag that matches version.
@@ -16,7 +16,7 @@ arch:
   - aarch64
   - amd64
 init: false
-apparmor: true
+apparmor: false
 map:
   - type: ssl
     read_only: true

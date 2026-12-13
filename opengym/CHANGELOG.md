@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.6.5
+- Disable the custom AppArmor profile. It blocked nginx from writing `/var/lib/nginx` on Home Assistant OS, so the app now runs under Docker's default profile again while the profile is corrected.
+
 ## 1.4.6.4
 - Add the upstream OpenGym app icon, so the app store and sidebar show it.
 - Add an AppArmor profile and enable AppArmor, replacing Docker's default profile on Home Assistant OS and Supervised installs.
