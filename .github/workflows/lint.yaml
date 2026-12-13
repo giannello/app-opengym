@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
 
       - name: Lint app configuration
         uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98  # v2.21.3
@@ -28,10 +28,10 @@ jobs:
           path: ./opengym
 
       - name: Check workflows
-        uses: raven-actions/actionlint@v2
+        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816  # v2.3.0
 
       - name: Lint Dockerfile
-        uses: hadolint/hadolint-action@v3.1.0
+        uses: hadolint/hadolint-action@54c9adbab1582c2ef04b2016b760714a4bfde3cf  # v3.1.0
         with:
           dockerfile: opengym/Dockerfile
           failure-threshold: warning
@@ -47,7 +47,7 @@ jobs:
           shellcheck --shell=bash --external-sources --exclude=SC2155 "${scripts[@]}"
 
       - name: Lint YAML
-        uses: ibiqlik/action-yamllint@v3
+        uses: ibiqlik/action-yamllint@2576378a8e339169678f9939646ee3ee325e845c  # v3.1.1
         with:
           config_file: .yamllint
           file_or_dir: .
