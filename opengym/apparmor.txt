@@ -1,0 +1,92 @@
+#include <tunables/global>
+
+# AppArmor profile for the OpenGym app. The Supervisor prefixes the profile
+# name with an app instance ID when it loads the file, so the name here only
+# has to match the slug.
+#
+# The outer profile covers S6 and the shell scripts. Node and nginx get their
+# own profiles so their file access can be narrowed separately. Both child
+# profiles are in complain mode for now: they log what enforcement would block
+# instead of blocking it, until the rules have been checked against real use.
+profile opengym flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # The base abstractions mediate capabilities on Home Assistant OS; allowing
+  # them explicitly restores the capabilities the container had before. Narrow
+  # this once the child profiles are enforced.
+  file,
+  capability,
+  signal (send) set=(kill,term,int,hup,cont,quit,usr1,usr2),
+
+  # S6 overlay
+  /init ix,
+  /bin/** ix,
+  /usr/bin/** ix,
+  /usr/sbin/** ix,
+  /run/{s6,s6-rc*,service}/** ix,
+  /package/** ix,
+  /command/** ix,
+  /etc/s6-overlay/** rwix,
+  /run/{,**} rwk,
+  /dev/tty rw,
+
+  # Bashio
+  /usr/lib/bashio/** ix,
+  /tmp/** rwk,
+
+  # App options and persisted data
+  /data/** rw,
+
+  # Long-lived processes run under their own profiles.
+  /usr/bin/node cx -> opengym_node,
+  /usr/sbin/nginx cx -> opengym_nginx,
+
+  profile opengym_node flags=(attach_disconnected,mediate_deleted,complain) {
+    #include <abstractions/base>
+    #include <abstractions/nameservice>
+
+    signal,
+    network,
+    capability,
+
+    /usr/bin/node r,
+    /usr/lib/** mr,
+    /lib/** mr,
+    /app/** r,
+    /data/** rw,
+    /etc/** r,
+    /ssl/** r,
+    /usr/share/** r,
+    /dev/urandom r,
+    /dev/null rw,
+    /dev/zero r,
+    /proc/** r,
+    /sys/** r,
+    /tmp/** rwk,
+    /run/** rwk,
+  }
+
+  profile opengym_nginx flags=(attach_disconnected,mediate_deleted,complain) {
+    #include <abstractions/base>
+    #include <abstractions/nameservice>
+
+    signal,
+    network,
+    capability,
+
+    /usr/sbin/nginx mr,
+    /usr/lib/** mr,
+    /lib/** mr,
+    /etc/nginx/** r,
+    /etc/ssl/** r,
+    /usr/share/nginx/** r,
+    /ssl/** r,
+    /var/lib/nginx/** rwk,
+    /var/cache/nginx/** rwk,
+    /run/** rwk,
+    /dev/urandom r,
+    /dev/null rw,
+    /proc/** r,
+    /tmp/** rwk,
+  }
+}

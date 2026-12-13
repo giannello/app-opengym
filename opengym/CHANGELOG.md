@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.6.6
+- Re-enable AppArmor. The profile now allows capabilities, which fixes the `dac_override` denial that stopped nginx writing `/var/lib/nginx`.
+- Run node and nginx under separate AppArmor profiles in complain mode, so their rules can be tuned from the host audit log before they are enforced.
+
 ## 1.4.6.5
 - Disable the custom AppArmor profile. It blocked nginx from writing `/var/lib/nginx` on Home Assistant OS, so the app now runs under Docker's default profile again while the profile is corrected.
 
