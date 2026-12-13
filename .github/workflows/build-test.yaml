@@ -51,6 +51,7 @@ jobs:
     name: Build ${{ matrix.arch }} image without pushing
     needs: prepare
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
@@ -70,5 +71,73 @@ jobs:
           cosign: "false"
           image: ${{ matrix.image }}
           image-tags: ${{ needs.prepare.outputs.version }}
+          load: "true"
           push: "false"
           version: ${{ needs.prepare.outputs.version }}
+
+      - name: Prepare smoke-test data
+        shell: bash
+        run: |
+          mkdir -p smoke-data
+          cat > smoke-data/options.json <<'JSON'
+          {
+            "log_level": "debug",
+            "rp_id": "localhost",
+            "origin": "http://localhost:8123",
+            "rp_name": "OpenGym",
+            "first_user_admin": false,
+            "password_login": true,
+            "invite_only": false,
+            "allow_guest": true,
+            "default_lang": "",
+            "ssl": false,
+            "certfile": "fullchain.pem",
+            "keyfile": "privkey.pem"
+          }
+          JSON
+
+      - name: Start the app
+        shell: bash
+        run: |
+          docker run --detach --name opengym-smoke \
+            --publish 3000:3000 \
+            --publish 8099:8099 \
+            --volume "${PWD}/smoke-data:/data" \
+            "${{ matrix.image }}:${{ needs.prepare.outputs.version }}"
+
+      - name: Wait for the API and check ingress
+        shell: bash
+        run: |
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000/api/health >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          if ! curl -fsS http://127.0.0.1:3000/api/health; then
+            echo "::error::The API did not become healthy within 60 seconds"
+            docker logs opengym-smoke || true
+            exit 1
+          fi
+          code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8099/)"
+          if [[ "${code}" != "403" ]]; then
+            echo "::error::Ingress returned ${code}, expected 403 for a non-Supervisor client"
+            docker logs opengym-smoke || true
+            exit 1
+          fi
+
+      - name: Stop the app and check the exit code
+        shell: bash
+        run: |
+          docker stop --time 30 opengym-smoke
+          code="$(docker inspect -f '{{.State.ExitCode}}' opengym-smoke)"
+          docker logs opengym-smoke
+          if [[ "${code}" != "0" ]]; then
+            echo "::error::The container exited with ${code}, expected 0 on SIGTERM"
+            exit 1
+          fi
+
+      - name: Remove the smoke container
+        if: always()
+        shell: bash
+        run: docker rm -f opengym-smoke || true
