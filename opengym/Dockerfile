@@ -43,7 +43,7 @@ COPY MEDIA-NOTICE.md /usr/share/nginx/html/exercise-media/NOTICE.md
 RUN mkdir -p /data/uploads
 
 # Health check - check API
-HEALTHCHECK CMD curl --fail http://127.0.0.1:3000/api/health || exit 1
+HEALTHCHECK CMD ["curl", "--fail", "http://127.0.0.1:3000/api/health"]
 
 # Build arguments
 ARG BUILD_ARCH=amd64
