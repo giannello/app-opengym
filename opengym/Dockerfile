@@ -1,13 +1,14 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1@sha256:862209aff748649e600fc995449849739edc9777e28ffd0b24cf37bc4f39e9fd
 
 # Upstream OpenGym release to package. Keep this in sync with the first three
 # parts of the app version in config.yaml (e.g. upstream 1.4.6 -> app 1.4.6.1).
+# The digests pin the multi-arch manifests; Renovate updates both parts.
 ARG OPEN_GYM_VERSION=1.4.6
 
 # hadolint ignore=DL3006
-FROM ghcr.io/duartesantos8/opengym-api:${OPEN_GYM_VERSION} AS api-src
+FROM ghcr.io/duartesantos8/opengym-api:${OPEN_GYM_VERSION}@sha256:1913df42d97a3187a02281359b4b8b4835c844ea0f6665cb17cca07e74ec7f00 AS api-src
 # hadolint ignore=DL3006
-FROM ghcr.io/duartesantos8/opengym-web:${OPEN_GYM_VERSION} AS web-src
+FROM ghcr.io/duartesantos8/opengym-web:${OPEN_GYM_VERSION}@sha256:0090133859add25df7e53d707176071d10654bac4611ab57924430b76f6b0d53 AS web-src
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -33,6 +34,10 @@ COPY rootfs /
 COPY --from=api-src /app /app
 COPY --from=web-src /usr/share/nginx/html /usr/share/nginx/html
 
+# The exercise stills and animations are licensed to OpenGym by Gym visual and
+# are not AGPL. Keep the notice next to the media in the published image.
+COPY MEDIA-NOTICE.md /usr/share/nginx/html/exercise-media/NOTICE.md
+
 # Ensure the runtime data directory exists. /data itself is mounted by Home
 # Assistant; everything the API persists lives below it.
 RUN mkdir -p /data/uploads
@@ -55,12 +60,17 @@ LABEL \
     io.hass.description="${BUILD_DESCRIPTION}" \
     io.hass.arch="${BUILD_ARCH}" \
     io.hass.type="app" \
+    io.hass.url="https://github.com/${BUILD_REPOSITORY}" \
     io.hass.version=${BUILD_VERSION} \
     org.opencontainers.image.title="${BUILD_NAME}" \
     org.opencontainers.image.description="${BUILD_DESCRIPTION}" \
     org.opencontainers.image.vendor="OpenGym Apps" \
+    org.opencontainers.image.authors="Giuseppe Iannello <giuseppe.iannello@brokenloop.net>" \
     org.opencontainers.image.licenses="AGPL-3.0-or-later" \
     org.opencontainers.image.source="https://github.com/${BUILD_REPOSITORY}" \
+    org.opencontainers.image.url="https://github.com/${BUILD_REPOSITORY}" \
+    org.opencontainers.image.documentation="https://github.com/${BUILD_REPOSITORY}/blob/main/opengym/DOCS.md" \
     org.opencontainers.image.created=${BUILD_DATE} \
     org.opencontainers.image.revision=${BUILD_REF} \
+    org.opencontainers.image.ref.name="${BUILD_VERSION}" \
     org.opencontainers.image.version=${BUILD_VERSION}

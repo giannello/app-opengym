@@ -40,4 +40,5 @@ first three components when packaging a new upstream release.
 
 This app repository is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE).
 It packages the upstream [OpenGym](https://github.com/DuarteSantos8/openGym) project, which is also
-AGPL-3.0.
+AGPL-3.0, but the Gym visual exercise stills and animations bundled with it are not covered by the
+AGPL. See [opengym/MEDIA-NOTICE.md](opengym/MEDIA-NOTICE.md).

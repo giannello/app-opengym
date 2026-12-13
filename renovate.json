@@ -1,10 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "extends": ["config:recommended", "docker:pinDigests", "helpers:pinGitHubActionDigests"],
   "packageRules": [
     {
-      "matchManagers": ["github-actions"],
+      "matchManagers": ["github-actions", "dockerfile"],
       "addLabels": ["dependencies"]
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/duartesantos8/opengym-api",
+        "ghcr.io/duartesantos8/opengym-web"
+      ],
+      "groupName": "openGym upstream images"
     }
   ]
 }

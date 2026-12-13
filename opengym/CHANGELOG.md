@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.6.15
+- Ship the Gym visual exercise-media licence notice inside the image, next to the media, and document that the stills and animations are not covered by AGPL. This app is a non-commercial packaging and keeps the unmodified 180 px media with the upstream notice.
+- Correct the backup documentation: Home Assistant takes a hot backup of `/data` while the app keeps running; the database is atomic and keeps `db.json.bak`, and uploads are complete files.
+- Link the licence with an absolute URL from the app-store README, add the AI Coach to the intro, and add the missing `io.hass.url` and OCI labels.
+- Pin the upstream OpenGym and Home Assistant base images by digest, and let Renovate group upstream image updates.
+- Build both architectures on pull requests, assert the media notice is present, build every PR, and add publish concurrency and job timeouts.
+- Track new upstream OpenGym releases with a daily check and run the app linter daily.
+
 ## 1.4.6.14
 - Enable the AI Coach. Upstream added plain-HTTPS providers (Anthropic, OpenAI, Gemini, OpenRouter, any OpenAI-compatible endpoint such as Ollama or LM Studio) that run inside the API image with no extra runtime, so the unconditional kill switch is gone. The Claude Agent SDK and Codex CLI providers still need the upstream `coach` image target and fail with a clear message.
 - Add the `admin_uids` option: comma-separated Account IDs that get the admin dashboard. Needed to reach the Coach card when the first profile was created before `first_user_admin` was on.

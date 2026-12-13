@@ -78,8 +78,9 @@ Create a backup before uninstalling:
 2. Choose a partial backup and select **OpenGym**, or make a full backup.
 3. After reinstalling, restore that backup.
 
-The database is written atomically and keeps the previous version as `db.json.bak`, so a
-hot backup is normally consistent. Backups stop the app only if you set `backup: cold`.
+The database is written atomically and keeps the previous version as `db.json.bak`, and uploads
+are written as complete files. Home Assistant therefore takes a hot backup of `/data` while the
+app keeps running; no stop is needed.
 
 ## Coach
 
@@ -108,6 +109,14 @@ credential. Upstream documentation: [docs/AI_COACH.md](https://github.com/Duarte
 The admin dashboard needs an admin. If no profile has it, copy your Account ID from
 **Settings → Account → Account ID**, put it in the `admin_uids` option, and restart the app.
 
+## Exercise media licence
+
+The exercise stills and animations shipped with the web frontend are licensed to OpenGym by Gym
+visual and are **not** covered by the AGPL. This app is a non-commercial packaging and keeps the
+unmodified 180×180 px media with the upstream notice, which ships in the image at
+`/exercise-media/NOTICE.md`. Do not copy the media out of the image, hotlink it, or use it to
+train an AI system. Full text: [MEDIA-NOTICE.md](MEDIA-NOTICE.md).
+
 ## Security
 
 The app does not use privileged mode, host networking, or the Docker socket. Only the Home Assistant SSL folder is mapped, read-only.
@@ -130,4 +139,7 @@ Report upstream OpenGym bugs at
 
 ## License
 
-Licensed under the [GNU Affero General Public License v3.0 or later](https://github.com/giannello/opengym-ha/blob/main/LICENSE).
+The app's own packaging code is licensed under the
+[GNU Affero General Public License v3.0 or later](https://github.com/giannello/opengym-ha/blob/main/LICENSE).
+OpenGym itself is also AGPL-3.0-or-later, but the Gym visual exercise media shipped with it are
+not; see [MEDIA-NOTICE.md](MEDIA-NOTICE.md).

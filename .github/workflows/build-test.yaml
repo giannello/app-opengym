@@ -2,14 +2,10 @@ name: Test build
 
 on:
   pull_request:
-    paths:
-      - "opengym/**"
-      - ".github/smoke/**"
-      - ".github/workflows/build-test.yaml"
   workflow_dispatch:
 
 env:
-  ARCHITECTURES: '["amd64"]'
+  ARCHITECTURES: '["amd64", "aarch64"]'
   IMAGE_NAME: opengym
 
 concurrency:
@@ -28,7 +24,7 @@ jobs:
       matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Read app version
         id: version
@@ -52,13 +48,13 @@ jobs:
     name: Build ${{ matrix.arch }} image without pushing
     needs: prepare
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Build image
         uses: home-assistant/builder/actions/build-image@7412f0023ea9b6e58e8bb5059f1660f51376f49a  # 2026.09.0
@@ -85,6 +81,13 @@ jobs:
             echo "::error::Expected Node 26, got ${version}"
             exit 1
           fi
+
+      - name: Check the exercise media notice
+        shell: bash
+        run: |
+          docker run --rm --entrypoint test \
+            "${{ matrix.image }}:${{ needs.prepare.outputs.version }}" \
+            -s /usr/share/nginx/html/exercise-media/NOTICE.md
 
       - name: Prepare smoke-test data
         shell: bash
