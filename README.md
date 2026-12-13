@@ -23,10 +23,10 @@ interface through Home Assistant **ingress**.
 
 ## Versioning
 
-The app version mirrors the upstream OpenGym release with a packaging revision suffix:
-`1.4.6-1` is upstream OpenGym 1.4.6 plus packaging revision 1. Increase the suffix (`-2`,
-`-3`, ...) for Home Assistant-only fixes; change the first three parts when packaging a new
-upstream release.
+The app version mirrors the upstream OpenGym release with a fourth component for our own
+packaging revision: `1.4.6.1` is upstream OpenGym 1.4.6 plus packaging revision 1. Increase
+the fourth component (`1.4.6.2`, `1.4.6.3`, ...) for Home Assistant-only fixes; change the
+first three components when packaging a new upstream release.
 
 ## License
 

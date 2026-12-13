@@ -1,7 +1,7 @@
 ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.0
 
 # Upstream OpenGym release to package. Keep this in sync with the first three
-# parts of the app version in config.yaml (e.g. upstream 1.4.6 -> app 1.4.6-1).
+# parts of the app version in config.yaml (e.g. upstream 1.4.6 -> app 1.4.6.1).
 ARG OPEN_GYM_VERSION=1.4.6
 
 # hadolint ignore=DL3006
