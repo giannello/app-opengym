@@ -3,10 +3,10 @@ ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1@sha256:862209aff748649e600fc995
 # Upstream OpenGym release to package. Keep this in sync with the first three
 # parts of the app version in config.yaml (e.g. upstream 1.4.6 -> app 1.4.6.1).
 # The digests pin the multi-arch manifests; Renovate updates both parts.
-ARG OPEN_GYM_VERSION=1.4.6
+ARG OPEN_GYM_VERSION=1.4.7
 
 # hadolint ignore=DL3006
-FROM ghcr.io/duartesantos8/opengym-api:${OPEN_GYM_VERSION}@sha256:1913df42d97a3187a02281359b4b8b4835c844ea0f6665cb17cca07e74ec7f00 AS api-src
+FROM ghcr.io/duartesantos8/opengym-api:${OPEN_GYM_VERSION}@sha256:8f66d869af24b6c41cdb847f4ade24a42eae0d415389a6e2a51e9899fd2f4056 AS api-src
 # hadolint ignore=DL3006
 FROM ghcr.io/duartesantos8/opengym-web:${OPEN_GYM_VERSION}@sha256:0090133859add25df7e53d707176071d10654bac4611ab57924430b76f6b0d53 AS web-src
 # hadolint ignore=DL3006
