@@ -8,11 +8,15 @@
     },
     {
       "matchDatasources": ["docker"],
+      "matchManagers": ["dockerfile"],
       "matchPackageNames": [
         "ghcr.io/duartesantos8/opengym-api",
         "ghcr.io/duartesantos8/opengym-web"
       ],
-      "groupName": "openGym upstream images"
+      "groupName": "openGym upstream images",
+      "groupSlug": "opengym-upstream-images",
+      "separateMajorMinor": false,
+      "separateMinorPatch": false
     }
   ]
 }
