@@ -8,7 +8,7 @@ ARG OPEN_GYM_VERSION=1.4.7
 # hadolint ignore=DL3006
 FROM ghcr.io/duartesantos8/opengym-api:${OPEN_GYM_VERSION}@sha256:8f66d869af24b6c41cdb847f4ade24a42eae0d415389a6e2a51e9899fd2f4056 AS api-src
 # hadolint ignore=DL3006
-FROM ghcr.io/duartesantos8/opengym-web:${OPEN_GYM_VERSION}@sha256:0090133859add25df7e53d707176071d10654bac4611ab57924430b76f6b0d53 AS web-src
+FROM ghcr.io/duartesantos8/opengym-web:${OPEN_GYM_VERSION}@sha256:082c6734871eed56d9f870cc6184d7bbf40e0e790cf2d151912bf0139f6ea681 AS web-src
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 

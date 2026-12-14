@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.7.1
+- Package upstream OpenGym 1.4.7.
+- Upstream highlights: training-max progression (5/3/1 and accumulation/intensification), top sets and back-off sets, routine notes, several routines on one date, a share-all-sets image, expanded MCP and stats, and many sync/watch/import fixes.
+- Full upstream notes: <https://github.com/DuarteSantos8/openGym/releases/tag/v1.4.7>
+
 ## 1.4.6.15
 - Ship the Gym visual exercise-media licence notice inside the image, next to the media, and document that the stills and animations are not covered by AGPL. This app is a non-commercial packaging and keeps the unmodified 180 px media with the upstream notice.
 - Correct the backup documentation: Home Assistant takes a hot backup of `/data` while the app keeps running; the database is atomic and keeps `db.json.bak`, and uploads are complete files.
